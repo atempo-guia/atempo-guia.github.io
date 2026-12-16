@@ -96,6 +96,70 @@
   @property --f { syntax:"<length>"; inherits:false; initial-value:24px; }
   @keyframes franjas { from { --f:24px; } to { --f:0px; opacity:0; } }
   @media (prefers-reduced-motion:reduce) { .lista a, .lista a::after { transition:none; } .lista a .icono rect, .persiana { animation:none !important; -webkit-mask:none; mask:none; } .lista a:hover { transform:none; } }
+
+  /* Visual: la jornada es ruido, la pausa es línea en calma */
+  :root { --papel:#f3f9f9; --tinta:#023f4a; --azul:#0b6e7f; --raya:rgba(2,63,74,.18); color-scheme:light; }
+  body { background:var(--papel); color:var(--tinta); }
+  header { max-width:none; background:var(--petroleo); padding:.75rem max(1.25rem,calc(50% - 35rem)); }
+  .marca { font-size:1.75rem; }
+  header .boton.suave { color:var(--menta); }
+  main { max-width:46rem; }
+  h1 { font-size:clamp(2.75rem,11vw,4.75rem); line-height:1; letter-spacing:-.01em; }
+  h2 { font-size:clamp(1.625rem,5vw,2.25rem); }
+  button.suave, .boton.suave { color:var(--tinta); }
+  .vista:not(#v-inicio) > h1 { margin:0 calc(50% - 50vw) 2rem; padding:3.5rem calc(50vw - 50%) 3.5rem; background:var(--petroleo) repeating-linear-gradient(transparent 0 9px,rgba(40,184,206,.55) 9px 12px) bottom/100% 3.5rem no-repeat; color:var(--menta); }
+  .opciones button { color:var(--tinta); border-color:var(--azul); }
+  .opciones button[aria-pressed="true"] { background:var(--petroleo); color:var(--menta); }
+  input, textarea, select { background:#fff; color:var(--tinta); border-color:var(--raya); }
+  .tarjeta { background:var(--petroleo); color:var(--menta); }
+  .tarjeta button.suave, .tarjeta .boton.suave { color:var(--menta); }
+  .telefono { background:var(--menta); color:var(--petroleo); }
+  .paso-letra { color:var(--azul); }
+  .avance span { background:var(--raya); }
+  .avance span.hecho { background:var(--azul); }
+  .guia { color:var(--menta); }
+  .frases li { border-color:var(--raya); }
+  :focus-visible { outline-color:var(--azul); }
+  header :focus-visible, nav :focus-visible, .portada :focus-visible, .tarjeta :focus-visible { outline-color:var(--turquesa); }
+
+  .portada { margin:0 calc(50% - 50vw); background:var(--petroleo); color:var(--menta); display:grid; grid-template-columns:minmax(0,1fr); }
+  .portada .texto { padding:2.5rem 1.25rem 1.5rem; align-self:center; }
+  .portada h1 { margin:0 0 1.25rem; max-width:9ch; }
+  .portada .fila { margin-top:1.75rem; }
+  .portada canvas { display:block; width:100%; height:min(62vh,32rem); touch-action:pan-y; }
+  .portada small { display:block; margin-top:1.25rem; font:.8125rem var(--cifra); color:var(--turquesa); }
+  .manifiesto { text-align:center; padding:4.5rem 0 3.5rem; }
+  .manifiesto span { display:inline-block; font-size:.875rem; padding:.25rem .875rem; border-radius:2rem; background:var(--menta); }
+  .manifiesto p { font:500 clamp(1.75rem,6vw,2.5rem)/1.3 var(--titulo); margin:1.5rem auto 0; max-width:20ch; text-wrap:balance; }
+  .manifiesto svg { display:block; width:100%; height:3rem; margin-top:3rem; fill:none; stroke:var(--azul); stroke-width:2; }
+  .lista { display:block; margin:0 0 2rem; }
+  .lista a { display:grid; grid-template-columns:2rem 3.5rem minmax(0,1fr); gap:0 1rem; align-items:start; padding:1.75rem .25rem; border:0; border-top:1px solid var(--raya); border-radius:0; color:var(--tinta); }
+  .lista a:last-child { border-bottom:1px solid var(--raya); }
+  .lista a strong { font-size:1.625rem; color:var(--tinta); line-height:1.2; margin-bottom:.375rem; }
+  .lista .num { font:1rem var(--cifra); color:var(--azul); padding-top:.375rem; }
+  .lista em { grid-column:3; justify-self:start; font:normal .8125rem var(--cifra); margin-top:.75rem; padding:.25rem .75rem; border-radius:2rem; background:var(--menta); }
+  .lista .icono { margin:0; fill:var(--azul); }
+  .lista a:is(:hover,:focus-visible,:active) { transform:none; border-color:var(--azul); }
+
+  body { padding-bottom:7rem; }
+  nav { inset:auto .75rem calc(.75rem + env(safe-area-inset-bottom)) .75rem; max-width:34rem; margin:0 auto; padding:.25rem; border:0; border-radius:3rem; }
+  nav a { border-radius:3rem; padding:.75rem .125rem; font-size:.875rem; }
+  nav a[aria-current="page"] { background:var(--menta); color:var(--petroleo); box-shadow:none; }
+  @media (min-width:800px) {
+    main { max-width:52rem; }
+    nav a { flex:1; }
+    .portada { grid-template-columns:minmax(0,1fr) minmax(0,1fr); min-height:38rem; }
+    .portada .texto { padding-left:max(2rem,calc(50vw - 35rem)); }
+    .portada canvas { height:100%; min-height:38rem; }
+  }
+  .rayas.viva { background:var(--petroleo); }
+  .lista .num { grid-column:1; grid-row:1; }
+  .lista .icono { grid-column:2; grid-row:1; }
+  .lista a > span:not(.num) { grid-column:3; grid-row:1; }
+  .lista em { grid-row:2; }
+  @media (max-width:799px) { .portada .texto { padding-top:1.75rem; padding-bottom:1rem; } .portada h1 { max-width:12ch; font-size:clamp(2.5rem,11vw,3.5rem); } .portada canvas { height:min(44vh,26rem); } }
+  @media (min-width:800px) { .portada, .portada canvas { min-height:max(28rem,calc(100vh - 13rem)); } .portada canvas { height:max(28rem,calc(100vh - 13rem)); } }
+  @media (max-width:360px) { nav a { font-size:.75rem; } }
 </style>
 </head>
 <body>
@@ -107,14 +171,25 @@
 
 <main>
 <section class="vista activa" id="v-inicio">
-  <h1 tabindex="-1">¿Qué necesitas ahora?</h1>
-  <p>Te guardo el sitio mientras haces una pausa. Sin cuenta y sin guardar nada.</p>
+  <div class="portada">
+    <div class="texto">
+      <h1 tabindex="-1">¿Qué necesitas ahora?</h1>
+      <div class="fila"><a class="boton" href="#stop">Parar un momento</a></div>
+      <small aria-hidden="true">Si paras, el ruido baja.</small>
+    </div>
+    <canvas id="silla" role="img" aria-label="Una silla dibujada con líneas horizontales"></canvas>
+  </div>
+  <div class="manifiesto">
+    <span>Atempo</span>
+    <p>Te guardo el sitio mientras haces una pausa. Sin cuenta y sin guardar nada.</p>
+    <svg aria-hidden="true" viewBox="0 0 600 40" preserveAspectRatio="none"><path d="M0 20L10 6 18 34 27 2 36 37 46 9 55 30 66 4 75 35 86 11 97 29 110 8 122 32 136 12 150 28C165 8 180 8 195 20S225 30 245 20 280 13 300 20 340 23 370 20H600"/></svg>
+  </div>
   <div class="lista">
-    <a class="principal" href="#stop"><strong>Parar un momento</strong>S.T.O.P., una pausa guiada antes de reaccionar.</a>
-    <a href="#nombre"><strong>Ponle nombre</strong>Encuentra la palabra para lo que sientes.</a>
-    <a href="#foco"><strong>Foco y pausas</strong>25 minutos en una tarea y 5 de descanso.</a>
-    <a href="#musica"><strong>Música</strong>Una lista para bajar el ritmo.</a>
-    <a href="#conversar"><strong>Conversar</strong>Prepara lo que quieres decir en el trabajo.</a>
+    <a href="#stop"><span class="num">01</span><span><strong>Parar un momento</strong>S.T.O.P., una pausa guiada antes de reaccionar.</span><em>4 pasos</em></a>
+    <a href="#nombre"><span class="num">02</span><span><strong>Ponle nombre</strong>Encuentra la palabra para lo que sientes.</span><em>4 preguntas</em></a>
+    <a href="#foco"><span class="num">03</span><span><strong>Foco y pausas</strong>25 minutos en una tarea y 5 de descanso.</span><em>25 + 5 min</em></a>
+    <a href="#musica"><span class="num">04</span><span><strong>Música</strong>Una lista para bajar el ritmo.</span><em>42 min</em></a>
+    <a href="#conversar"><span class="num">05</span><span><strong>Conversar</strong>Prepara lo que quieres decir en el trabajo.</span><em>Tu guion</em></a>
   </div>
 </section>
 
@@ -488,6 +563,45 @@ function andar(t) {
 }
 requestAnimationFrame(andar);
 setTimeout(quitar, 4500);
+})();
+
+/* ---- Portada: la silla de la cubierta. Moverse hace ruido; al parar, las líneas respiran ---- */
+(function () {
+var F = [[0,2,423],[5,0,425],[9,2,423],[14,0,425],[19,2,423],[23,0,425],[28,2,423],[33,0,425],[37,2,423],[42,0,425],[47,2,423],[51,0,425],[56,2,423],[61,0,425],[65,2,423],[70,0,425],[75,2,423],[79,0,425],[84,2,423],[89,0,425],[93,2,423],[98,0,425],[103,2,423],[107,0,425],[112,2,423],[117,0,425],[121,2,423],[126,0,425],[131,2,423],[135,0,196,219,425],[136,196,201],[140,2,175,222,423],[145,0,93,219,425],[149,2,96,226,423],[154,0,98,229,425],[159,2,96,226,423],[163,0,98,229,425],[168,2,100,231,423],[173,0,103,229,425],[177,2,100,231,423],[182,0,103,233,425],[187,2,105,236,423],[191,0,103,233,425],[196,2,105,236,423],[201,0,107,238,425],[205,2,105,236,423],[210,0,107,238,425],[215,2,105,240,423],[219,0,107,238,425],[224,2,110,240,423],[229,0,107,238,425],[233,2,110,240,423],[238,0,107,243,425],[243,2,110,240,423],[247,0,107,266,425],[252,2,110,287,297,306,423],[253,301,306],[257,0,107,238,243,299,304,317,425],[261,2,100,105,110,236,240,324,423],[266,0,93,117,126,233,238,271,294,327,425],[267,313,318],[271,2,110,133,138,231,236,250,311,315,320,329,423],[275,0,98,112,121,140,149,229,233,243,313,317,322,331,425],[280,2,100,128,133,152,156,226,315,329,423],[285,0,98,135,140,154,159,224,313,317,322,331,425],[289,2,100,110,133,161,166,217,311,315,320,329,423],[294,0,103,107,112,135,140,187,308,313,318,327,425],[295,317,322],[299,2,100,105,110,142,147,166,189,212,306,310,315,324,423],[303,0,112,126,145,163,187,210,304,322,425],[304,308,313],[308,2,100,105,147,166,184,194,301,320,423],[313,0,98,103,145,163,182,238,294,303,308,317,425],[317,2,100,105,147,268,292,301,306,310,423],[322,0,98,103,121,299,304,308,425],[327,2,100,105,110,142,147,161,166,310,423],[331,0,103,140,145,159,163,322,425],[336,2,100,138,142,156,161,324,423],[341,0,103,135,140,154,159,327,425],[345,2,105,133,142,152,156,329,423],[350,0,117,131,140,149,154,327,425],[355,2,124,128,138,147,152,320,423],[359,0,135,145,149,299,425],[364,2,133,142,156,273,423],[369,0,173,252,425],[374,2,180,184,189,226,423],[378,0,173,177,210,219,425],[379,215,219],[383,2,166,175,208,217,423],[388,0,154,173,205,215,425],[392,2,152,166,208,217,423],[397,0,149,163,205,215,425],[402,2,208,217,423],[406,0,205,215,425],[411,2,203,208,217,222,423],[416,0,201,219,425],[420,2,203,222,423],[425,0,201,219,425],[430,2,203,222,423],[434,0,201,219,425],[439,2,203,222,423],[444,0,201,219,425],[448,2,166,175,203,222,236,254,423],[453,0,154,159,173,196,201,219,229,247,257,261,425],[458,2,156,166,170,189,194,203,208,212,217,222,231,245,254,264,423],[462,0,154,163,177,196,201,224,257,266,425],[463,219,224],[467,2,161,203,208,250,254,268,423],[472,0,135,168,177,271,276,285,425],[476,2,128,152,194,203,208,217,222,226,268,282,287,292,423],[481,0,121,140,145,163,205,219,252,257,261,275,285,289,294,299,425],[486,2,119,133,142,161,208,222,254,273,287,306,423],[490,0,117,126,145,149,159,163,205,224,257,261,266,271,294,299,304,308,425],[495,2,114,124,208,226,306,310,423],[500,0,107,121,205,224,304,308,425],[504,2,105,110,119,124,208,226,297,320,423],[509,0,98,112,117,126,205,224,299,317,425],[514,2,100,124,208,226,301,324,423],[518,0,98,117,205,224,304,322,425],[523,2,100,114,208,226,306,315,423],[528,0,210,224,425],[532,2,208,222,423],[537,0,205,224,425],[542,2,203,226,423],[546,0,205,210,219,224,425],[551,2,208,212,423],[556,0,425],[560,2,423],[565,0,425],[570,2,423],[574,0,425],[579,2,423],[584,0,425],[588,2,423],[593,0,425]];
+var c = $("silla"), g = c.getContext("2d"), quieto = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+var ruido = quieto ? 0 : 1, py = -999, antes = 0, visible = true, corre = false, antesT = 0;
+function azar(n) { var s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); }
+function pintar(t) {
+  var w = c.clientWidth, h = c.clientHeight, k = window.devicePixelRatio || 1;
+  if (!w) { corre = false; return; }
+  if (c.width !== Math.round(w * k) || c.height !== Math.round(h * k)) { c.width = w * k; c.height = h * k; }
+  g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, w, h); g.fillStyle = "#28b8ce";
+  var e = Math.min(w / 340, h / 500), x0 = w / 2 - 212 * e, y0 = h / 2 - 300 * e, paso = 9.33 * e;
+  var pulso = quieto ? 0 : Math.sin(t / 10000 * 2 * Math.PI);
+  var filas = F.filter(function (_, i) { return i % 2 === 0; }), tic = Math.floor(t / 70);
+  var primera = -Math.ceil(y0 / paso), ultima = Math.ceil((h - y0) / paso);
+  for (var i = primera; i < ultima; i++) {
+    var r = filas[i] || [0, 0, 425], y = y0 + i * paso;
+    var cerca = py < -900 ? 0 : Math.exp(-Math.pow(y - py, 2) / 1800);
+    var n = Math.min(1, ruido + cerca), grosor = Math.max(1, paso * (.46 + .1 * pulso));
+    for (var j = 1; j < r.length; j += 2) {
+      var a = r[j] <= 3 ? 0 : x0 + r[j] * e, b = r[j + 1] >= 422 ? w : x0 + r[j + 1] * e;
+      var d = (azar(i * 31 + j + tic) - .5) * 46 * n, v = (azar(i * 17 + j * 5 + tic) - .5) * paso * 1.6 * n;
+      g.fillRect(a + d, y + v - grosor / 2, b - a, grosor);
+    }
+  }
+  ruido *= Math.pow(.965, Math.min(60, (t - (antesT || t)) / 16.7)); antesT = t;
+  if (ruido < .01) ruido = 0;
+  if (!quieto && visible) requestAnimationFrame(pintar); else corre = false;
+}
+function arrancar() { if (!corre) { corre = true; antesT = 0; requestAnimationFrame(pintar); } }
+window.addEventListener("scroll", function () { if (!quieto) ruido = Math.min(.8, ruido + Math.abs(scrollY - antes) / 500); antes = scrollY; }, { passive: true });
+c.addEventListener("pointermove", function (ev) { if (quieto) return; py = ev.clientY - c.getBoundingClientRect().top; });
+["pointerleave", "pointerup", "pointercancel"].forEach(function (n) { c.addEventListener(n, function () { py = -999; }); });
+if (window.IntersectionObserver) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) arrancar(); }).observe(c);
+window.addEventListener("hashchange", function () { ruido = quieto ? 0 : 1; arrancar(); });
+window.addEventListener("resize", arrancar);
+arrancar();
 })();
 </script>
 </body>
