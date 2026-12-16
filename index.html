@@ -3,58 +3,342 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atempo · Te guardo el sitio</title>
-<meta name="description" content="Atempo: una pausa en tu jornada. S.T.O.P. y teléfonos de ayuda.">
+<title>Atempo</title>
+<meta name="claude:search" content="Atempo es una web para hacer una pausa en el trabajo: guía S.T.O.P. con respiración, quiz para poner nombre a una emoción, temporizador pomodoro, música, guion para preparar una conversación y teléfonos de ayuda. Fondo verde petróleo y turquesa.">
 <meta name="theme-color" content="#023f4a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@500&family=Schibsted+Grotesk:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
 <style>
-  :root { --petroleo:#023f4a; --turquesa:#28b8ce; --menta:#cde8ef; }
+  /* una columna en móvil, dos en ordenador; la franja de rayas es la firma del marcapáginas */
+  :root {
+    --petroleo:#023f4a; --hondo:#012f38; --turquesa:#28b8ce; --menta:#cde8ef; --linea:rgba(205,232,239,.25);
+    --titulo:"Playfair",Georgia,serif; --texto:"Schibsted Grotesk",system-ui,sans-serif; --cifra:"JetBrains Mono",ui-monospace,monospace;
+    color-scheme:dark;
+  }
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { background:var(--petroleo); color:var(--menta); font:1.0625rem/1.5 "Schibsted Grotesk",system-ui,sans-serif; }
-  .rayas { height:2.5rem; background:repeating-linear-gradient(90deg,var(--turquesa) 0 .75rem,transparent .75rem 1.5rem); }
-  main { max-width:34rem; margin:0 auto; padding:2.5rem 1.5rem 3rem; }
-  h1 { font:500 clamp(2.75rem,13vw,4rem)/1.05 "Playfair",Georgia,serif; }
-  h2 { font:500 1.5rem/1.2 "Playfair",Georgia,serif; margin-bottom:1rem; }
-  .entrada { margin-top:1rem; }
-  section { margin-top:3rem; }
-  ol { list-style:none; }
-  li { display:flex; gap:1rem; padding:1rem 0; border-top:1px solid rgba(205,232,239,.25); }
-  li b { font:400 1.5rem/1.2 "JetBrains Mono",monospace; color:var(--turquesa); min-width:1.5rem; }
-  li strong { display:block; font-weight:600; }
-  .ayuda { background:var(--menta); color:var(--petroleo); border-radius:1.5rem; padding:1.5rem; }
-  .ayuda a { display:flex; align-items:center; gap:1rem; min-height:3.5rem; margin-top:.75rem; padding:.75rem 1rem;
-             background:var(--petroleo); color:var(--menta); border-radius:1rem; text-decoration:none; }
-  .ayuda a b { font:400 1.5rem "JetBrains Mono",monospace; }
-  a:focus-visible { outline:3px solid var(--turquesa); outline-offset:3px; }
-  .nota { margin-top:1rem; font-size:.9375rem; }
+  body { background:var(--petroleo); color:var(--menta); font:1.0625rem/1.5 var(--texto); padding-bottom:6rem; }
+  .rayas { height:2rem; background:repeating-linear-gradient(90deg,var(--turquesa) 0 .75rem,transparent .75rem 1.5rem); }
+  main, header { max-width:44rem; margin:0 auto; padding:0 1.25rem; }
+  header { display:flex; justify-content:space-between; align-items:center; padding-top:1rem; }
+  .marca { font:500 1.5rem var(--titulo); color:var(--menta); text-decoration:none; }
+  h1 { font:500 clamp(2.25rem,9vw,3.25rem)/1.1 var(--titulo); margin:2rem 0 .75rem; text-wrap:balance; }
+  h1:focus { outline:none; }
+  h2 { font:500 1.5rem/1.25 var(--titulo); margin:2.5rem 0 .75rem; text-wrap:balance; }
+  p { max-width:60ch; }
+  p + p { margin-top:.5rem; }
+  .vista { display:none; }
+  .vista.activa { display:block; }
+  .lista { display:grid; gap:.75rem; margin-top:1.5rem; grid-template-columns:repeat(auto-fit,minmax(16rem,1fr)); }
+  .lista a { display:block; padding:1.25rem; border:1px solid var(--linea); border-radius:1.25rem; color:var(--menta); text-decoration:none; }
+  .lista a strong { display:block; font:500 1.375rem var(--titulo); color:var(--turquesa); }
+  .lista a.principal { background:var(--menta); color:var(--petroleo); grid-column:1/-1; }
+  .lista a.principal strong { color:var(--petroleo); }
+  button, .boton { font:600 1rem var(--texto); min-height:3rem; padding:.75rem 1.25rem; border-radius:2rem; border:1px solid var(--turquesa);
+    background:var(--turquesa); color:var(--hondo); cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; }
+  button.suave, .boton.suave { background:transparent; color:var(--menta); }
+  .fila { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1.25rem; }
+  .opciones { display:grid; grid-template-columns:repeat(2,1fr); gap:.75rem; margin-top:1.25rem; }
+  .opciones button { background:transparent; color:var(--menta); border-radius:1rem; }
+  .opciones button[aria-pressed="true"] { background:var(--menta); color:var(--petroleo); }
+  label { display:block; margin-top:1.25rem; font-weight:600; }
+  input, textarea, select { width:100%; margin-top:.5rem; font:1rem var(--texto); padding:.75rem 1rem; border-radius:.75rem; border:1px solid var(--linea); background:var(--hondo); color:var(--menta); }
+  textarea { min-height:5rem; resize:vertical; }
+  :focus-visible { outline:3px solid var(--turquesa); outline-offset:3px; }
+  .tarjeta { background:var(--menta); color:var(--petroleo); border-radius:1.5rem; padding:1.5rem; margin-top:1.5rem; }
+  .tarjeta h2 { margin-top:0; }
+  .paso-letra { font:400 4rem/1 var(--cifra); color:var(--turquesa); margin-top:1.5rem; }
+  .avance { display:flex; gap:.5rem; margin-top:1.5rem; }
+  .avance span { flex:1; height:.375rem; border-radius:1rem; background:var(--linea); }
+  .avance span.hecho { background:var(--turquesa); }
+  .respira { display:grid; place-items:center; height:15rem; margin-top:1rem; }
+  .circulo { width:13rem; height:13rem; border-radius:50%; background:var(--turquesa); transform:scale(.45); transition:transform 4s ease-in-out; grid-area:1/1; }
+  .circulo.dentro { transform:scale(1); }
+  .circulo.fuera { transition-duration:6s; }
+  .guia { grid-area:1/1; z-index:1; background:var(--hondo); border-radius:2rem; padding:.5rem 1rem; font-weight:600; }
+  .reloj { font:400 clamp(4rem,22vw,7rem)/1 var(--cifra); text-align:center; margin-top:1.5rem; font-variant-numeric:tabular-nums; }
+  .centro { text-align:center; margin:0 auto; }
+  .fila.centro { justify-content:center; }
+  .frases li { list-style:none; display:flex; gap:1rem; justify-content:space-between; align-items:center; padding:.75rem 0; border-top:1px solid var(--linea); }
+  .telefono { display:flex; align-items:center; gap:1rem; margin-top:.75rem; padding:1rem; border-radius:1rem; background:var(--petroleo); color:var(--menta); text-decoration:none; }
+  .telefono b { font:400 1.75rem var(--cifra); }
+  .nota { font-size:.9375rem; margin-top:1.25rem; }
+  nav { position:fixed; inset:auto 0 0 0; display:flex; background:var(--hondo); border-top:1px solid var(--linea); padding-bottom:env(safe-area-inset-bottom); z-index:2; }
+  nav a { flex:1; text-align:center; padding:1rem .25rem; color:var(--menta); text-decoration:none; font-size:.9375rem; font-weight:600; }
+  nav a[aria-current="page"] { color:var(--turquesa); box-shadow:inset 0 3px 0 var(--turquesa); }
+  iframe { width:100%; height:352px; border:0; border-radius:1rem; margin-top:1.25rem; }
+  @media (min-width:800px) { nav { justify-content:center; } nav a { flex:0 0 8rem; } main, header { max-width:52rem; } }
+  @media (prefers-reduced-motion:reduce) { .circulo { transition:none; transform:scale(.8); } .circulo.dentro { transform:scale(.8); } }
 </style>
 </head>
 <body>
 <div class="rayas" aria-hidden="true"></div>
+<header>
+  <a class="marca" href="#inicio">Atempo</a>
+  <a class="boton suave" href="#ayuda">112 · 024</a>
+</header>
+
 <main>
-  <h1>Te guardo el sitio,</h1>
-  <p class="entrada">Estamos preparando este espacio. Mientras tanto, puedes hacer una pausa.</p>
+<section class="vista activa" id="v-inicio">
+  <h1 tabindex="-1">¿Qué necesitas ahora?</h1>
+  <p>Te guardo el sitio mientras haces una pausa. Sin cuenta y sin guardar nada.</p>
+  <div class="lista">
+    <a class="principal" href="#stop"><strong>Parar un momento</strong>S.T.O.P., una pausa guiada antes de reaccionar.</a>
+    <a href="#nombre"><strong>Ponle nombre</strong>Encuentra la palabra para lo que sientes.</a>
+    <a href="#foco"><strong>Foco y pausas</strong>25 minutos en una tarea y 5 de descanso.</a>
+    <a href="#musica"><strong>Música</strong>Una lista para bajar el ritmo.</a>
+    <a href="#conversar"><strong>Conversar</strong>Prepara lo que quieres decir en el trabajo.</a>
+  </div>
+</section>
 
-  <section aria-labelledby="stop">
-    <h2 id="stop">S.T.O.P. Una pausa antes de reaccionar</h2>
-    <ol>
-      <li><b>S</b><div><strong>Para</strong>Deja lo que estás haciendo.</div></li>
-      <li><b>T</b><div><strong>Toma aire</strong>Tres respiraciones lentas.</div></li>
-      <li><b>O</b><div><strong>Observa</strong>¿Qué notas en el cuerpo?, ¿qué piensas?, ¿qué sientes?</div></li>
-      <li><b>P</b><div><strong>Prosigue</strong>Elige una sola cosa o haz una pausa.</div></li>
-    </ol>
-    <p class="nota">No hace falta hacerlo bien. Hacerlo ya cuenta.</p>
-  </section>
+<section class="vista" id="v-stop">
+  <h1 tabindex="-1">S.T.O.P.</h1>
+  <p>Una pausa antes de reaccionar.</p>
+  <div class="avance" id="avance" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div id="paso" aria-live="polite"></div>
+  <div class="fila"><button id="stop-atras" class="suave">Atrás</button><button id="stop-sigue">Siguiente</button></div>
+  <p class="nota">No hace falta hacerlo bien. Hacerlo ya cuenta.</p>
+</section>
 
-  <section class="ayuda" aria-labelledby="ayuda">
-    <h2 id="ayuda">Si necesitas ayuda</h2>
-    <p>No te quedes a solas.</p>
-    <a href="tel:112"><b>112</b><span>Emergencias</span></a>
-    <a href="tel:024"><b>024</b><span>Línea de atención a la conducta suicida. Gratuita, confidencial, 24 horas, todos los días.</span></a>
-    <p class="nota">Atempo no sustituye la ayuda profesional.</p>
-  </section>
+<section class="vista" id="v-nombre">
+  <h1 tabindex="-1">Ponle nombre</h1>
+  <p>No hay respuestas correctas y no se guarda nada.</p>
+  <div id="quiz" aria-live="polite"></div>
+</section>
+
+<section class="vista" id="v-foco">
+  <h1 tabindex="-1">Foco y pausas</h1>
+  <p>Silencia los avisos y elige una sola tarea. Con un bloque al día es suficiente.</p>
+  <p class="reloj" id="reloj" role="timer">25:00</p>
+  <p class="centro" id="fase" aria-live="polite">Foco: 25 minutos</p>
+  <div class="fila centro"><button id="empezar">Empezar</button><button id="reiniciar" class="suave">Reiniciar</button><button id="saltar" class="suave">Cambiar de fase</button></div>
+  <p class="nota">Deja la pantalla encendida: si el móvil se bloquea, puede que el aviso no suene.</p>
+  <h2>En la pausa</h2>
+  <p>Elige una cosa: caminar 5 minutos, beber agua, mirar lejos o estirar el cuello y la espalda.</p>
+  <h2>Decir que no</h2>
+  <ul class="frases">
+    <li><span>«Ahora no puedo. ¿Lo vemos el jueves?»</span><button class="suave copia">Copiar</button></li>
+    <li><span>«Si hago esto, ¿qué dejo para después?»</span><button class="suave copia">Copiar</button></li>
+    <li><span>«Déjame revisarlo y te digo hoy a las 17 h».</span><button class="suave copia">Copiar</button></li>
+  </ul>
+</section>
+
+<section class="vista" id="v-musica">
+  <h1 tabindex="-1">Música para la pausa</h1>
+  <p>Ponte los auriculares, suelta los hombros y escucha una canción entera.</p>
+  <div id="musica"></div>
+</section>
+
+<section class="vista" id="v-conversar">
+  <h1 tabindex="-1">Conversar</h1>
+  <h2>¿Depende de ti o de tu entorno?</h2>
+  <p><strong>De ti:</strong> hábitos que puedes ajustar, como decir que no, querer que todo sea perfecto o saltarte las pausas.</p>
+  <p><strong>De tu entorno:</strong> cómo está organizado el trabajo. No depende solo de ti y conviene hablarlo.</p>
+  <p>Muchas veces son las dos cosas.</p>
+  <h2>Prepara la conversación</h2>
+  <p>Habla de hechos, sin buscar culpables. Tú decides si la tienes y cuándo.</p>
+  <form id="guion">
+    <label for="tema">Tema</label>
+    <select id="tema"><option>Carga de trabajo</option><option>Control</option><option>Apoyo</option><option>Relaciones</option><option>Mi función</option><option>Cambios</option></select>
+    <p class="nota" id="ejemplo"></p>
+    <label for="quien">Con quién</label>
+    <select id="quien"><option>Mi responsable</option><option>RR. HH.</option><option>Prevención</option><option>Mi equipo</option></select>
+    <label for="pasa">Lo que está pasando es…</label><textarea id="pasa"></textarea>
+    <label for="afecta">Me afecta porque…</label><textarea id="afecta"></textarea>
+    <label for="propongo">Propongo…</label><textarea id="propongo"></textarea>
+    <label for="ayudaria">Esto nos ayudaría porque…</label><textarea id="ayudaria"></textarea>
+    <div class="fila"><button type="submit">Ver mi guion</button></div>
+  </form>
+  <div class="tarjeta" id="resultado" hidden><h2>Tu guion</h2><p id="texto-guion" style="white-space:pre-line"></p><div class="fila"><button id="copiar-guion">Copiar guion</button></div></div>
+  <p class="nota">Temas basados en el Talking Toolkit del HSE (Reino Unido). Guion basado en el método DESC (Bower y Bower).</p>
+</section>
+
+<section class="vista" id="v-ayuda">
+  <h1 tabindex="-1">Pedir ayuda</h1>
+  <p>Si no es suficiente, no te quedes a solas.</p>
+  <div class="tarjeta">
+    <h2>Ahora mismo</h2>
+    <a class="telefono" href="tel:112"><b>112</b><span>Emergencias</span></a>
+    <a class="telefono" href="tel:024"><b>024</b><span>Línea de atención a la conducta suicida. Gratuita, confidencial, 24 horas, todos los días.</span></a>
+  </div>
+  <h2>Cómo pedir ayuda</h2>
+  <p>Puedes acudir a alguien de tu red, a tu empresa (RR. HH., prevención de riesgos o programa de ayuda) o a un profesional de salud.</p>
+  <p class="nota">Atempo no sustituye la ayuda profesional.</p>
+</section>
 </main>
+
+<nav aria-label="Secciones">
+  <a href="#inicio">Inicio</a><a href="#stop">Pausa</a><a href="#foco">Foco</a><a href="#nombre">Emoción</a><a href="#ayuda">Ayuda</a>
+</nav>
+
+<script>
+// Enlace de la playlist de Spotify (https://open.spotify.com/playlist/…)
+var PLAYLIST = "";
+
+var $ = function (id) { return document.getElementById(id); };
+
+/* Vistas */
+function mostrar(mover) {
+  var v = location.hash.slice(1) || "inicio";
+  if (!$("v-" + v)) v = "inicio";
+  document.querySelectorAll(".vista").forEach(function (s) { s.classList.toggle("activa", s.id === "v-" + v); });
+  document.querySelectorAll("nav a").forEach(function (a) {
+    if (a.getAttribute("href") === "#" + v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  if (v === "stop") pintarPaso(); else pararRespiracion();
+  window.scrollTo(0, 0);
+  if (mover) $("v-" + v).querySelector("h1").focus({ preventScroll: true });
+}
+
+/* S.T.O.P. */
+var PASOS = [
+  ["S", "Para", "Deja lo que estás haciendo. Apoya los pies en el suelo."],
+  ["T", "Toma aire", "Tres respiraciones lentas."],
+  ["O", "Observa", "¿Qué notas en el cuerpo?, ¿qué piensas?, ¿qué sientes?"],
+  ["P", "Prosigue", "Elige una sola cosa o haz una pausa."]
+];
+var paso = 0, relojes = [];
+function pararRespiracion() { relojes.forEach(clearTimeout); relojes = []; }
+function respirar() {
+  pararRespiracion();
+  var c = $("circulo"), g = $("guia-aire"), b = $("respirar");
+  b.disabled = true;
+  for (var i = 0; i < 3; i++) (function (n) {
+    relojes.push(setTimeout(function () { c.className = "circulo dentro"; g.textContent = "Toma aire · " + (n + 1) + " de 3"; }, n * 10000 + 50));
+    relojes.push(setTimeout(function () { c.className = "circulo fuera"; g.textContent = "Suelta el aire"; }, n * 10000 + 4050));
+  })(i);
+  relojes.push(setTimeout(function () { g.textContent = "Bien. Sigue cuando quieras."; b.disabled = false; b.textContent = "Repetir"; }, 30050));
+}
+function pintarPaso() {
+  pararRespiracion();
+  var p = PASOS[paso];
+  var extra = paso === 1 ? '<div class="respira"><div class="circulo" id="circulo"></div><span class="guia" id="guia-aire">Cuando quieras</span></div><div class="fila centro"><button id="respirar">Respirar conmigo</button></div>' : "";
+  $("paso").innerHTML = '<p class="paso-letra" aria-hidden="true">' + p[0] + "</p><h2 style=\"margin-top:.5rem\">" + p[1] + "</h2><p>" + p[2] + "</p>" + extra;
+  if (paso === 1) $("respirar").onclick = respirar;
+  Array.prototype.forEach.call($("avance").children, function (s, i) { s.className = i <= paso ? "hecho" : ""; });
+  $("stop-atras").style.visibility = paso ? "visible" : "hidden";
+  $("stop-sigue").textContent = paso === 3 ? "Terminar" : "Siguiente";
+}
+$("stop-atras").onclick = function () { paso--; pintarPaso(); };
+$("stop-sigue").onclick = function () { if (paso === 3) { paso = 0; location.hash = "inicio"; } else { paso++; pintarPaso(); } };
+
+/* Quiz: energía y agrado, como en la guía */
+var PALABRAS = {
+  "alta-no": ["Con tensión", "Con prisa", "Con irritación", "Con agobio", "Con nervios", "Con frustración"],
+  "baja-no": ["Con cansancio", "Con desgana", "Con tristeza", "Con soledad", "Con saturación", "Con apatía"],
+  "alta-si": ["Con ganas", "Con ilusión", "Con orgullo", "Con concentración", "Con curiosidad", "Con alegría"],
+  "baja-si": ["Con calma", "Con alivio", "Con tranquilidad", "Con satisfacción", "Con gratitud", "Con descanso"]
+};
+var MOTIVOS = ["Carga de trabajo", "Control", "Apoyo", "Relaciones", "Mi función", "Cambios", "Otra cosa"];
+var r = {};
+function pregunta(titulo, opciones, sigue) {
+  var q = $("quiz");
+  q.innerHTML = "<h2>" + titulo + '</h2><div class="opciones"></div>';
+  opciones.forEach(function (o) {
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = o[0];
+    b.onclick = function () { sigue(o[1]); };
+    q.lastChild.appendChild(b);
+  });
+}
+function quiz() {
+  r = {};
+  pregunta("¿Cuánta energía tienes ahora?", [["Mucha", "alta"], ["Poca", "baja"]], function (e) {
+    pregunta("¿Cómo te sientes con lo que está pasando?", [["A gusto", "si"], ["A disgusto", "no"]], function (g) {
+      r.grupo = e + "-" + g;
+      pregunta("Elige la palabra que más se acerque", PALABRAS[r.grupo].map(function (w) { return [w, w]; }), function (w) {
+        r.palabra = w;
+        pregunta("¿Con qué crees que tiene que ver?", MOTIVOS.map(function (m) { return [m, m]; }), final);
+      });
+    });
+  });
+}
+function final(motivo) {
+  var bien = r.grupo.slice(-2) === "si";
+  $("quiz").innerHTML = '<div class="tarjeta"><h2>Hoy me siento ' + r.palabra.toLowerCase() + "</h2><p>Creo que tiene que ver con: " + motivo.toLowerCase() + ".</p><p>" +
+    (bien ? "Fíjate en qué te ha ayudado, para repetirlo." : "Ponerle nombre ya cuenta. ¿Quieres parar un momento?") + "</p></div>" +
+    '<div class="fila">' + (bien ? "" : '<a class="boton" href="#stop">Hacer S.T.O.P.</a><a class="boton suave" href="#conversar">Preparar una conversación</a>') +
+    '<button type="button" class="suave" id="otra">Empezar de nuevo</button></div>';
+  $("otra").onclick = quiz;
+}
+
+/* Pomodoro: se calcula con la hora de fin, así no se atrasa en segundo plano */
+var DUR = { foco: 25 * 60, pausa: 5 * 60 }, modo = "foco", queda = DUR.foco, fin = 0, tic = null, audio = null;
+function pintarReloj() {
+  var t = fin ? Math.max(0, Math.ceil((fin - Date.now()) / 1000)) : queda;
+  var txt = String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0");
+  $("reloj").textContent = txt;
+  document.title = fin ? txt + " · Atempo" : "Atempo";
+  if (fin && t === 0) { sonar(); cambiar(modo === "foco" ? "Buen bloque. Ahora, 5 minutos de pausa." : "Pausa hecha. Cuando quieras, otro bloque."); }
+}
+function parar() { if (fin) queda = Math.max(0, Math.ceil((fin - Date.now()) / 1000)); fin = 0; clearInterval(tic); $("empezar").textContent = "Seguir"; }
+function cambiar(mensaje) {
+  modo = modo === "foco" ? "pausa" : "foco";
+  fin = 0; clearInterval(tic); queda = DUR[modo];
+  $("empezar").textContent = "Empezar";
+  $("fase").textContent = mensaje || (modo === "foco" ? "Foco: 25 minutos" : "Pausa: 5 minutos");
+  pintarReloj();
+}
+function sonar() {
+  if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+  if (!audio) return;
+  var o = audio.createOscillator(), g = audio.createGain();
+  o.frequency.value = 660; o.connect(g); g.connect(audio.destination);
+  g.gain.setValueAtTime(.2, audio.currentTime); g.gain.exponentialRampToValueAtTime(.001, audio.currentTime + 1.5);
+  o.start(); o.stop(audio.currentTime + 1.5);
+}
+$("empezar").onclick = function () {
+  if (fin) { parar(); return; }
+  var A = window.AudioContext || window.webkitAudioContext;
+  if (A && !audio) audio = new A();
+  if (audio && audio.state === "suspended") audio.resume();
+  fin = Date.now() + queda * 1000; tic = setInterval(pintarReloj, 250); this.textContent = "Pausar"; pintarReloj();
+};
+$("reiniciar").onclick = function () { fin = 0; clearInterval(tic); queda = DUR[modo]; $("empezar").textContent = "Empezar"; pintarReloj(); };
+$("saltar").onclick = function () { cambiar(); };
+
+/* Copiar */
+function copiar(texto, boton) {
+  var antes = boton.textContent;
+  var avisa = function (m) { boton.textContent = m; setTimeout(function () { boton.textContent = antes; }, 1800); };
+  if (!navigator.clipboard) return avisa("Selecciona y copia");
+  navigator.clipboard.writeText(texto).then(function () { avisa("Copiado"); }, function () { avisa("Selecciona y copia"); });
+}
+document.querySelectorAll(".copia").forEach(function (b) {
+  b.onclick = function () { copiar(b.previousElementSibling.textContent.replace(/[«»]/g, ""), b); };
+});
+
+/* Música: el reproductor de Spotify solo se carga si se pide */
+(function () {
+  var m = $("musica"), id = (PLAYLIST.match(/playlist\/([A-Za-z0-9]+)/) || [])[1];
+  if (!id) { m.innerHTML = '<div class="tarjeta"><h2>Estamos preparando la lista</h2><p>Mientras tanto, pon una canción que te calme y escúchala sin hacer nada más.</p></div>'; return; }
+  m.innerHTML = '<div class="fila"><button id="cargar">Cargar reproductor</button><a class="boton suave" target="_blank" rel="noopener" href="' + PLAYLIST + '">Abrir en Spotify</a></div><p class="nota">Spotify usa sus propias cookies.</p>';
+  $("cargar").onclick = function () {
+    var f = document.createElement("iframe");
+    f.src = "https://open.spotify.com/embed/playlist/" + id; f.title = "Lista de Atempo en Spotify"; f.allow = "encrypted-media";
+    m.appendChild(f); this.remove();
+  };
+})();
+
+/* Guion */
+var EJEMPLOS = { "Carga de trabajo": "Tengo tres entregas el mismo día.", "Control": "Me cambian la prioridad sin preguntarme.", "Apoyo": "No sé a quién pedir ayuda.", "Relaciones": "Hay tensión en las reuniones.", "Mi función": "No sé qué se espera de mí.", "Cambios": "Nos cambiaron el equipo sin explicarlo." };
+function ejemplo() { $("ejemplo").textContent = "Por ejemplo: «" + EJEMPLOS[$("tema").value] + "»"; }
+$("tema").onchange = ejemplo; ejemplo();
+$("guion").onsubmit = function (e) {
+  e.preventDefault();
+  var l = ["Tema: " + $("tema").value + " · Con: " + $("quien").value];
+  [["pasa", "Lo que está pasando es"], ["afecta", "Me afecta porque"], ["propongo", "Propongo"], ["ayudaria", "Esto nos ayudaría porque"]].forEach(function (c) {
+    var v = $(c[0]).value.trim(); if (v) l.push(c[1] + " " + v);
+  });
+  $("texto-guion").textContent = l.join("\n\n");
+  $("resultado").hidden = false;
+  $("resultado").scrollIntoView({ behavior: "smooth" });
+};
+$("copiar-guion").onclick = function () { copiar($("texto-guion").textContent, this); };
+
+quiz();
+window.addEventListener("hashchange", function () { mostrar(true); });
+mostrar(false);
+</script>
 </body>
 </html>
