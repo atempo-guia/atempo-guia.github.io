@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atempo · Te guardo el sitio</title>
+<meta name="description" content="Atempo: una pausa en tu jornada. S.T.O.P. y teléfonos de ayuda.">
+<meta name="theme-color" content="#023f4a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair:wght@500&family=Schibsted+Grotesk:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+  :root { --petroleo:#023f4a; --turquesa:#28b8ce; --menta:#cde8ef; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--petroleo); color:var(--menta); font:1.0625rem/1.5 "Schibsted Grotesk",system-ui,sans-serif; }
+  .rayas { height:2.5rem; background:repeating-linear-gradient(90deg,var(--turquesa) 0 .75rem,transparent .75rem 1.5rem); }
+  main { max-width:34rem; margin:0 auto; padding:2.5rem 1.5rem 3rem; }
+  h1 { font:500 clamp(2.75rem,13vw,4rem)/1.05 "Playfair",Georgia,serif; }
+  h2 { font:500 1.5rem/1.2 "Playfair",Georgia,serif; margin-bottom:1rem; }
+  .entrada { margin-top:1rem; }
+  section { margin-top:3rem; }
+  ol { list-style:none; }
+  li { display:flex; gap:1rem; padding:1rem 0; border-top:1px solid rgba(205,232,239,.25); }
+  li b { font:400 1.5rem/1.2 "JetBrains Mono",monospace; color:var(--turquesa); min-width:1.5rem; }
+  li strong { display:block; font-weight:600; }
+  .ayuda { background:var(--menta); color:var(--petroleo); border-radius:1.5rem; padding:1.5rem; }
+  .ayuda a { display:flex; align-items:center; gap:1rem; min-height:3.5rem; margin-top:.75rem; padding:.75rem 1rem;
+             background:var(--petroleo); color:var(--menta); border-radius:1rem; text-decoration:none; }
+  .ayuda a b { font:400 1.5rem "JetBrains Mono",monospace; }
+  a:focus-visible { outline:3px solid var(--turquesa); outline-offset:3px; }
+  .nota { margin-top:1rem; font-size:.9375rem; }
+</style>
+</head>
+<body>
+<div class="rayas" aria-hidden="true"></div>
+<main>
+  <h1>Te guardo el sitio,</h1>
+  <p class="entrada">Estamos preparando este espacio. Mientras tanto, puedes hacer una pausa.</p>
+
+  <section aria-labelledby="stop">
+    <h2 id="stop">S.T.O.P. Una pausa antes de reaccionar</h2>
+    <ol>
+      <li><b>S</b><div><strong>Para</strong>Deja lo que estás haciendo.</div></li>
+      <li><b>T</b><div><strong>Toma aire</strong>Tres respiraciones lentas.</div></li>
+      <li><b>O</b><div><strong>Observa</strong>¿Qué notas en el cuerpo?, ¿qué piensas?, ¿qué sientes?</div></li>
+      <li><b>P</b><div><strong>Prosigue</strong>Elige una sola cosa o haz una pausa.</div></li>
+    </ol>
+    <p class="nota">No hace falta hacerlo bien. Hacerlo ya cuenta.</p>
+  </section>
+
+  <section class="ayuda" aria-labelledby="ayuda">
+    <h2 id="ayuda">Si necesitas ayuda</h2>
+    <p>No te quedes a solas.</p>
+    <a href="tel:112"><b>112</b><span>Emergencias</span></a>
+    <a href="tel:024"><b>024</b><span>Línea de atención a la conducta suicida. Gratuita, confidencial, 24 horas, todos los días.</span></a>
+    <p class="nota">Atempo no sustituye la ayuda profesional.</p>
+  </section>
+</main>
+</body>
+</html>
