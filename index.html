@@ -449,44 +449,41 @@ var lienzo = capa.querySelector("canvas").getContext("2d"), t0 = 0, fuera = fals
 function quitar() { if (fuera) return; fuera = true; capa.classList.add("fuera"); setTimeout(function () { capa.remove(); }, 700); bloques(); }
 capa.addEventListener("click", quitar);
 window.addEventListener("keydown", quitar, { once: true });
-/* Persona de perfil en píxeles; cada fila deja un hueco para que se lea como las líneas de Atempo */
-var CEL = 16;
-function punto(x, y, color) { lienzo.fillStyle = color; lienzo.fillRect(x * CEL, y * CEL, CEL, CEL - 4); }
-function trazo(puntos, grosor, color) {
-  for (var i = 1; i < puntos.length; i++) {
-    var a = puntos[i - 1], b = puntos[i], n = Math.max(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1]), 1);
-    for (var k = 0; k <= n; k++) {
-      var x = Math.round(a[0] + (b[0] - a[0]) * k / n), y = Math.round(a[1] + (b[1] - a[1]) * k / n);
-      for (var d = 0; d < grosor; d++) punto(x + d, y, color);
-    }
-  }
+/* Icono 08 "caminar" con sus barras originales: avanza hacia la derecha y el suelo pasa hacia atrás */
+var ARRIBA = {8.8:[[40,12]],12.8:[[38,16]],16.8:[[38,16]],20.8:[[40,12]],28.8:[[39,5]],32.8:[[28,23]],36.8:[[24,12],[38,16]],40.8:[[23,7,1],[37,30,2]],44.8:[[21,7,1],[36,13],[56,10,3]],48.8:[[22,5,1],[36,13]],52.8:[[35,18]]};
+var Y = [56.8,60.8,64.8,68.8,72.8], ATRAS = [[33,8],[30,10],[26,11],[22,11],[21,9]], DELANTE = [[46,11],[50,8],[51,8],[51,8],[51,8]];
+var S = 5.6, X = 320 - 42 * S;
+function barra(x, y, w) { lienzo.fillRect(X + x * S, y * S, w * S, 2.4 * S); }
+/* fase 0 a 0,5: el pie apoyado va de delante a atrás; 0,5 a 1: vuelve adelante levantado */
+function pierna(fase, bote) {
+  var u = fase % 1, apoyo = u < .5, m = apoyo ? 1 - u * 2 : (u - .5) * 2, alza = apoyo ? 0 : Math.sin((u - .5) * 2 * Math.PI) * 4;
+  Y.forEach(function (y, i) {
+    var d = (i + 1) / 5, ca = ATRAS[i][0] + ATRAS[i][1] / 2, cd = DELANTE[i][0] + DELANTE[i][1] / 2;
+    var w = ATRAS[i][1] + (DELANTE[i][1] - ATRAS[i][1]) * m;
+    barra(ca + (cd - ca) * m - w / 2, y + bote * (1 - d) - alza * d, w);
+  });
 }
-var CARA = "#5fd0e4", FONDO = "#2f8f9f", CABEZA = ["..#####","..#.###",".######","..#####","..#####","....##."];
-/* cuatro pasos: pierna y brazo de delante y de detrás */
-var PASOS_CARRERA = [
-  { s:0, p1:[[20,21],[15,25],[12,31],[10,31]], p2:[[21,21],[24,26],[29,27],[29,29]], b1:[[20,13],[24,16],[27,14]], b2:[[19,13],[15,16],[12,14]] },
-  { s:-1, p1:[[20,21],[18,26],[19,31],[17,31]], p2:[[21,21],[20,25],[25,28],[26,27]], b1:[[20,13],[22,17],[23,16]], b2:[[19,13],[17,17],[14,17]] },
-  { s:0, p1:[[20,21],[24,26],[29,27],[29,29]], p2:[[21,21],[15,25],[12,31],[10,31]], b1:[[20,13],[15,16],[12,14]], b2:[[19,13],[24,16],[27,14]] },
-  { s:-1, p1:[[20,21],[20,25],[25,28],[26,27]], p2:[[21,21],[18,26],[19,31],[17,31]], b1:[[20,13],[17,17],[14,17]], b2:[[19,13],[22,17],[23,16]] }
-];
 function andar(t) {
   if (fuera) return;
   t0 = t0 || t;
-  var p = Math.min(1, (t - t0) / 2800), f = Math.floor((t - t0) / 130) % 4, P = PASOS_CARRERA[f], s = P.s;
-  function sube(l) { return l.map(function (q, i) { return i === l.length - 1 || i === l.length - 2 && q[1] > 30 ? q : [q[0], q[1] + s]; }); }
+  var p = Math.min(1, (t - t0) / 2800), ciclo = p * 3, a = ciclo * 2 * Math.PI, co = Math.cos(a), bote = -Math.abs(Math.sin(a)) * 1.6;
   lienzo.clearRect(0, 0, 640, 620);
-  trazo(sube(P.b2), 2, FONDO); trazo(sube(P.p2), 2, FONDO);
-  CABEZA.forEach(function (fila, y) { for (var x = 0; x < fila.length; x++) if (fila[x] === "#") punto(15 + x, 4 + y + s, CARA); });
-  for (var y = 10; y <= 21; y++) trazo([[y < 12 || y > 19 ? 19 : 18, y + s], [y < 12 || y > 19 ? 21 : 22, y + s]], 1, CARA);
-  trazo(sube(P.p1), 2, CARA); trazo(sube(P.b1), 2, CARA);
-  /* polvo y suelo que se mueve */
-  var polvo = f % 2;
-  [[31 + polvo, 29, 3], [30 + polvo, 30, 6], [31 + polvo, 31, 4]].forEach(function (n) { trazo([[n[0], n[1]], [n[0] + n[2] - 1, n[1]]], 1, "#eef6f8"); });
-  lienzo.fillStyle = "#2f8f9f";
-  var corrido = ((t - t0) / 4) % 128;
-  for (var x = -128; x < 768; x += 128) lienzo.fillRect(x + corrido, 32 * CEL, 96, 8);
+  lienzo.fillStyle = "#cde8ef";
+  Object.keys(ARRIBA).forEach(function (y) {
+    ARRIBA[y].forEach(function (b) {
+      var x = b[0], w = b[1];
+      if (b[2] === 1) x += (1 - co) * 7;
+      if (b[2] === 2) w -= (1 - co) * 7;
+      if (b[2] === 3) x -= (1 - co) * 8;
+      barra(x, +y + bote, w);
+    });
+  });
+  pierna(ciclo + .5, bote); pierna(ciclo, bote);
+  lienzo.fillStyle = "#28b8ce";
+  var corrido = ((t - t0) * .34) % 128;
+  for (var x = 0; x < 896; x += 128) lienzo.fillRect(x - corrido, 440, 96, 8);
   lienzo.font = "30px 'JetBrains Mono', monospace"; lienzo.textAlign = "center"; lienzo.fillStyle = "#cde8ef";
-  lienzo.fillText(Math.round(p * 100) + " %", 320, 590);
+  lienzo.fillText(Math.round(p * 100) + " %", 320, 540);
   if (p < 1) requestAnimationFrame(andar); else setTimeout(quitar, 300);
 }
 requestAnimationFrame(andar);
